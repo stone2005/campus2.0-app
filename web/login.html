@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>登录 · 校内网 2.0</title>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <div class="auth-logo"><span class="brand-mark">校</span>校内网 2.0</div>
+    <div class="auth-sub">登录后可上传真题、发帖、下载资料</div>
+    <div id="notice" class="notice hidden"></div>
+    <form id="login-form" autocomplete="on">
+      <div class="field">
+        <label for="account">学号 / 校园邮箱</label>
+        <input id="account" name="account" type="text" placeholder="请输入学号或校园邮箱" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="password">密码</label>
+        <input id="password" name="password" type="password" placeholder="请输入密码" autocomplete="current-password" required>
+      </div>
+      <div class="row-between" style="margin-bottom:16px">
+        <label class="muted" style="display:flex;gap:6px;align-items:center;font-size:12.5px;cursor:pointer">
+          <input id="remember" name="rememberMe" type="checkbox"> 记住我
+        </label>
+        <a href="#" id="forgot">忘记密码？</a>
+      </div>
+      <button class="btn btn-primary btn-block" id="submit" type="submit">登 录</button>
+    </form>
+    <div class="auth-links">还没有账号？<a href="/register.html">注册</a></div>
+    <div class="divider">我是管理员</div>
+    <a class="btn btn-ghost btn-block" href="/admin/login.html">🛠 管理后台登录</a>
+    <div class="auth-links"><a href="/index.html">先逛逛首页</a></div>
+  </main>
+  <script type="module" src="/assets/js/pages/login.js"></script>
+</body>
+</html>

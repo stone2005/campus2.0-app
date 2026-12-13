@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>用户管理 · 管理后台</title>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/app.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body class="admin-shell">
+  <header class="admin-top" id="admin-top"></header>
+  <div class="admin-body">
+    <aside class="admin-side" id="admin-side"></aside>
+    <main class="admin-main">
+      <div class="admin-page-head"><h1>用户管理</h1><span class="muted">变更学校、重置密码、停用账号</span></div>
+      <div class="toolbar">
+        <select id="status-filter" class="search-input" style="max-width:150px">
+          <option value="">全部状态</option>
+          <option value="active">正常</option>
+          <option value="pending">待审核</option>
+          <option value="rejected">已驳回</option>
+          <option value="disabled">已停用</option>
+        </select>
+        <input id="keyword" class="search-input" style="max-width:240px" placeholder="学号 / 邮箱 / 昵称">
+        <button class="btn btn-primary" id="search" type="button">搜索</button>
+        <div class="grow"></div>
+        <span class="muted" id="total-label"></span>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>昵称</th><th>学号</th><th>邮箱</th><th>学历/入学</th><th>状态</th><th>注册时间</th><th>操作</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div id="empty" class="empty-state hidden">暂无用户</div>
+      <div id="pagination" class="pagination"></div>
+    </main>
+  </div>
+  <script type="module" src="/assets/js/pages/admin/users.js"></script>
+</body>
+</html>

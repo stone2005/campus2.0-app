@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>个人中心 · 校内网 2.0</title>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body>
+  <header id="user-nav" class="nav"></header>
+  <main class="container">
+    <div class="layout-sidebar">
+      <aside class="card profile-card" id="profile-card">
+        <div class="avatar-lg" id="profile-avatar">🧑‍🎓</div>
+        <div class="nick" id="profile-nick">加载中…</div>
+        <div class="sid" id="profile-sid"></div>
+        <div class="stats">
+          <div><b id="stat-uploads">0</b><span>上传真题</span></div>
+          <div><b id="stat-posts">0</b><span>发帖</span></div>
+        </div>
+        <nav class="side-nav" style="text-align:left">
+          <a href="#profile" class="active">👤 个人资料</a>
+          <a href="#password">🔐 修改密码</a>
+          <a href="#my-exams">📚 我的真题</a>
+          <a href="#my-posts">💬 我的帖子</a>
+        </nav>
+      </aside>
+
+      <section>
+        <div id="notice" class="notice hidden"></div>
+
+        <section class="card" id="profile">
+          <h2 style="font-size:16px;margin-bottom:14px">👤 个人资料</h2>
+          <form id="profile-form">
+            <div class="form-row">
+              <div class="field">
+                <label for="nickname">昵称</label>
+                <input id="nickname" name="nickname" type="text" required>
+                <div class="error-text"></div>
+              </div>
+              <div class="field">
+                <label>学校</label>
+                <input id="school" type="text" readonly class="muted">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label>学号</label><input id="student-id" type="text" readonly class="muted"></div>
+              <div class="field"><label>校园邮箱</label><input id="email" type="text" readonly class="muted"></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label>学历阶段</label><input id="degree" type="text" readonly class="muted"></div>
+              <div class="field"><label>入学时间</label><input id="enroll-year" type="text" readonly class="muted"></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="college">学院</label><input id="college" name="college" type="text" placeholder="如：计算机学院"></div>
+              <div class="field"><label for="bio">个人简介</label><input id="bio" name="bio" type="text" placeholder="一句话介绍自己"></div>
+            </div>
+            <div class="notice warn">学校、学历阶段、入学时间注册后锁定；如需变更请联系平台管理员。</div>
+            <button class="btn btn-primary" id="save-profile" type="submit">保存修改</button>
+          </form>
+        </section>
+
+        <section class="card" id="password">
+          <h2 style="font-size:16px;margin-bottom:14px">🔐 修改密码</h2>
+          <form id="password-form">
+            <div class="form-row">
+              <div class="field"><label for="current-password">当前密码</label><input id="current-password" name="currentPassword" type="password" required></div>
+              <div class="field"><label for="new-password">新密码</label><input id="new-password" name="newPassword" type="password" placeholder="8-20 位，含字母和数字" required></div>
+            </div>
+            <div class="field"><label for="confirm-password">确认新密码</label><input id="confirm-password" name="confirmPassword" type="password" required></div>
+            <button class="btn btn-ghost" id="save-password" type="submit">更新密码</button>
+          </form>
+        </section>
+
+        <section class="card" id="my-exams">
+          <h2 style="font-size:16px;margin-bottom:12px">📚 我上传的真题</h2>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>真题</th><th>状态</th><th>上传时间</th><th>操作</th></tr></thead>
+              <tbody id="my-exam-body"></tbody>
+            </table>
+          </div>
+          <div id="my-exams-empty" class="empty-state hidden">还没有上传过真题</div>
+        </section>
+
+        <section class="card" id="my-posts">
+          <h2 style="font-size:16px;margin-bottom:12px">💬 我发的帖子</h2>
+          <div id="my-posts-list" class="list"></div>
+          <div id="my-posts-empty" class="empty-state hidden">还没有发过帖子</div>
+        </section>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="/assets/js/pages/profile.js"></script>
+</body>
+</html>

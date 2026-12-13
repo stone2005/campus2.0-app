@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>工作台 · 管理后台</title>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/app.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body class="admin-shell">
+  <header class="admin-top" id="admin-top"></header>
+  <div class="admin-body">
+    <aside class="admin-side" id="admin-side"></aside>
+    <main class="admin-main">
+      <div class="admin-page-head">
+        <h1>工作台</h1>
+        <span class="muted" id="school-label">当前学校</span>
+      </div>
+      <section class="kpi-grid" id="kpis"></section>
+      <div class="two-col">
+        <section class="panel">
+          <div class="panel-head"><b>📝 待审核注册</b><span class="spacer"></span><a href="/admin/registrations.html">全部 ›</a></div>
+          <div class="panel-body tight"><div id="latest-registrations" class="list" style="padding:12px"></div></div>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><b>📚 待审核真题</b><span class="spacer"></span><a href="/admin/exams.html?status=pending">全部 ›</a></div>
+          <div class="panel-body tight"><div id="latest-exams" class="list" style="padding:12px"></div></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="/assets/js/pages/admin/dashboard.js"></script>
+</body>
+</html>

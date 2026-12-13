@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+
+# Node dependencies and local secrets
+node_modules/
+.env
+.env.local
+
+# Runtime data
+server/uploads/*
+!server/uploads/.gitkeep
+server/test/uploads/
+backups/
+
+# Build and test output
+dist/
+coverage/
+*.log
+
+# Local tool config
+.claude/
+**/.claude/

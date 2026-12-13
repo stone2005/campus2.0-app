@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>真题库 · 校内网 2.0</title>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body>
+  <header id="user-nav" class="nav"></header>
+  <main class="container">
+    <div class="row-between">
+      <div>
+        <div class="page-head"><h1>真题库</h1></div>
+        <div class="page-sub">一届帮一届 · 只展示审核通过的本校真题</div>
+      </div>
+      <a class="btn btn-primary" href="/exam-upload.html">⬆ 上传真题</a>
+    </div>
+    <div class="toolbar">
+      <select id="subject-filter" class="search-input" style="max-width:220px">
+        <option value="">全部科目</option>
+      </select>
+      <select id="semester-filter" class="search-input" style="max-width:180px">
+        <option value="">全部学期</option>
+      </select>
+      <div class="grow"></div>
+      <span class="muted" id="total-label"></span>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr><th>真题</th><th>科目</th><th>学期</th><th>上传者</th><th>格式</th><th>下载</th><th>操作</th></tr>
+        </thead>
+        <tbody id="exam-body"></tbody>
+      </table>
+    </div>
+    <div id="empty" class="empty-state hidden">暂无已审核真题</div>
+    <div id="pagination" class="pagination"></div>
+  </main>
+  <script type="module" src="/assets/js/pages/exam-lib.js"></script>
+</body>
+</html>

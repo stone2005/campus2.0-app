@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>应用管理 · 管理后台</title>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/app.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body class="admin-shell">
+  <header class="admin-top" id="admin-top"></header>
+  <div class="admin-body">
+    <aside class="admin-side" id="admin-side"></aside>
+    <main class="admin-main">
+      <div class="admin-page-head"><h1>应用管理</h1><span class="muted">当前学校的学生工具</span></div>
+      <section class="panel">
+        <div class="panel-head"><b>新增应用</b></div>
+        <div class="panel-body">
+          <form id="app-form">
+            <div class="form-row">
+              <div class="field"><label for="app-name">应用名称</label><input id="app-name" name="name" required></div>
+              <div class="field"><label for="app-tags">标签（逗号分隔）</label><input id="app-tags" name="tags" placeholder="如：学习, 工具" required></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="app-description">描述</label><input id="app-description" name="description" required></div>
+              <div class="field"><label for="app-url">下载地址</label><input id="app-url" name="downloadUrl" placeholder="https://..." required></div>
+            </div>
+            <div class="field"><label for="app-icon">图标（可选，≤200KB）</label><input id="app-icon" name="icon" type="file" accept=".jpg,.jpeg,.png,.webp"></div>
+            <button class="btn btn-primary" id="app-submit" type="submit">新增应用</button>
+          </form>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><b>应用列表</b><span class="spacer"></span><span class="muted" id="total-label"></span></div>
+        <div class="panel-body tight">
+          <table class="table">
+            <thead><tr><th>应用</th><th>标签</th><th>下载</th><th>状态</th><th>创建时间</th><th>操作</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+      <div id="empty" class="empty-state hidden">暂无应用</div>
+      <div id="pagination" class="pagination"></div>
+    </main>
+  </div>
+  <script type="module" src="/assets/js/pages/admin/apps.js"></script>
+</body>
+</html>

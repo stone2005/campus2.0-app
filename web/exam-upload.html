@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>上传真题 · 校内网 2.0</title>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body>
+  <header id="user-nav" class="nav"></header>
+  <main class="container narrow">
+    <div class="page-sub"><a href="/exam-lib.html">真题库</a> / 上传真题</div>
+    <div id="notice" class="notice hidden"></div>
+    <section class="card">
+      <h2 style="font-size:18px;margin-bottom:16px">⬆ 上传真题</h2>
+      <form id="exam-form">
+        <div class="field">
+          <label for="title">真题名称 <span class="req">*</span></label>
+          <input id="title" name="title" type="text" placeholder="如：数据结构 2025 春期末" required>
+          <div class="error-text"></div>
+        </div>
+        <div class="field">
+          <label>文件 <span class="req">*</span></label>
+          <label class="upload-drop" for="file" id="drop">
+            <div id="file-label">📎 点击选择文件（PDF / JPG / PNG，≤20MB）</div>
+            <input id="file" name="file" type="file" accept=".pdf,.jpg,.jpeg,.png">
+          </label>
+          <div class="upload-progress hidden" id="progress-wrap"><span id="progress"></span></div>
+          <div class="error-text"></div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="subject">科目 <span class="req">*</span></label>
+            <input id="subject" name="subject" type="text" placeholder="如：数据结构" required>
+          </div>
+          <div class="field">
+            <label for="semester">学期 <span class="req">*</span></label>
+            <select id="semester" name="semester">
+              <option>2026 秋</option>
+              <option>2026 春</option>
+              <option>2025 秋</option>
+              <option selected>2025 春</option>
+              <option>2024 秋</option>
+              <option>2024 春</option>
+              <option>更早</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="examType">考试类型</label>
+            <select id="examType" name="examType">
+              <option>期末</option>
+              <option>期中</option>
+              <option>其他</option>
+            </select>
+          </div>
+          <div class="field" style="display:flex;align-items:flex-end;padding-bottom:10px">
+            <label style="display:flex;gap:8px;align-items:center;font-weight:400;font-size:13px">
+              <input id="hasAnswer" name="hasAnswer" type="checkbox"> 含答案
+            </label>
+          </div>
+        </div>
+        <div class="form-actions">
+          <a class="btn btn-ghost" href="/exam-lib.html">取消</a>
+          <button class="btn btn-primary" id="submit" type="submit" style="flex:1">提交审核</button>
+        </div>
+        <div class="hint mt-8">管理员审核通过后，本校同学即可在真题库中看到并下载。</div>
+      </form>
+    </section>
+
+    <section class="card mt-24">
+      <h2 style="font-size:16px;margin-bottom:12px">📚 我的上传</h2>
+      <div id="my-exams" class="list"></div>
+    </section>
+  </main>
+  <script type="module" src="/assets/js/pages/exam-upload.js"></script>
+</body>
+</html>

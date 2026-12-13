@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>注册 · 校内网 2.0</title>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body class="auth-page">
+  <main class="auth-card wide">
+    <div class="auth-logo"><span class="brand-mark">校</span>校内网 2.0</div>
+    <div class="auth-sub">注册需校园邮箱 · 提交后由管理员审核</div>
+    <div id="notice" class="notice hidden"></div>
+    <form id="register-form" novalidate>
+      <div class="field">
+        <label for="schoolId">学校 <span class="req">*</span></label>
+        <select id="schoolId" name="schoolId" required></select>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="degree">学历阶段 <span class="req">*</span></label>
+          <select id="degree" name="degree">
+            <option value="bachelor">本科</option>
+            <option value="master">硕士</option>
+            <option value="phd">博士</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="enrollYear">入学时间 <span class="req">*</span></label>
+          <select id="enrollYear" name="enrollYear">
+            <option value="2026">2026 年（秋）</option>
+            <option value="2025">2025 年（秋）</option>
+            <option value="2024" selected>2024 年（秋）</option>
+            <option value="2023">2023 年（秋）</option>
+            <option value="2022">2022 年（秋）</option>
+            <option value="2021">2021 年（秋）</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="studentId">学号 <span class="req">*</span></label>
+        <input id="studentId" name="studentId" type="text" placeholder="如 23331000" required>
+        <div class="error-text"></div>
+      </div>
+      <div class="field">
+        <label for="email">校园邮箱 <span class="req">*</span></label>
+        <input id="email" name="email" type="email" placeholder="如 alice@mail.sysu.edu.cn" required>
+        <div class="hint" id="email-hint">请使用所选学校的校园邮箱后缀</div>
+        <div class="error-text"></div>
+      </div>
+      <div class="field">
+        <label for="nickname">昵称 <span class="req">*</span></label>
+        <input id="nickname" name="nickname" type="text" placeholder="社区里显示的名字" required>
+        <div class="error-text"></div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="password">设置密码 <span class="req">*</span></label>
+          <input id="password" name="password" type="password" placeholder="8-20 位，含字母和数字" required>
+          <div class="error-text"></div>
+        </div>
+        <div class="field">
+          <label for="confirmPassword">确认密码 <span class="req">*</span></label>
+          <input id="confirmPassword" name="confirmPassword" type="password" placeholder="再输入一次" required>
+          <div class="error-text"></div>
+        </div>
+      </div>
+      <div class="row-between" style="align-items:flex-start;margin:4px 0 18px">
+        <label class="muted" style="display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.7;cursor:pointer">
+          <input id="agreed" name="agreed" type="checkbox" style="margin-top:3px">
+          <span>我已阅读并同意《用户协议》与《隐私政策》，并承诺上传内容不侵犯他人版权</span>
+        </label>
+      </div>
+      <button class="btn btn-primary btn-block" id="submit" type="submit">提 交 注 册</button>
+    </form>
+    <div class="auth-links">已有账号？<a href="/login.html">直接登录</a></div>
+    <div class="auth-links"><a href="/index.html">返回首页</a></div>
+  </main>
+  <script type="module" src="/assets/js/pages/register.js"></script>
+</body>
+</html>

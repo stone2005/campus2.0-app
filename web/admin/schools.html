@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>学校管理 · 管理后台</title>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/app.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body class="admin-shell">
+  <header class="admin-top" id="admin-top"></header>
+  <div class="admin-body">
+    <aside class="admin-side" id="admin-side"></aside>
+    <main class="admin-main">
+      <div class="admin-page-head"><h1>学校管理</h1><span class="muted">新增学校、配置邮箱后缀、启停学校</span></div>
+      <section class="panel">
+        <div class="panel-head"><b>新增学校</b></div>
+        <div class="panel-body">
+          <form id="school-form">
+            <div class="form-row">
+              <div class="field"><label for="school-name">学校名称</label><input id="school-name" name="name" required></div>
+              <div class="field"><label for="school-code">学校编码（大写字母/数字/下划线）</label><input id="school-code" name="code" required></div>
+            </div>
+            <div class="field">
+              <label for="school-domains">邮箱后缀（逗号分隔）</label>
+              <input id="school-domains" name="emailDomains" placeholder="如：mail.example.edu.cn" required>
+            </div>
+            <button class="btn btn-primary" id="school-submit" type="submit">新增学校</button>
+          </form>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><b>学校列表</b></div>
+        <div class="panel-body tight">
+          <table class="table">
+            <thead><tr><th>学校</th><th>编码</th><th>邮箱后缀</th><th>用户/应用/真题/帖子</th><th>状态</th><th>操作</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="/assets/js/pages/admin/schools.js"></script>
+</body>
+</html>

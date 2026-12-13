@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>校园社区 · 校内网 2.0</title>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body>
+  <header id="user-nav" class="nav"></header>
+  <main class="container">
+    <div class="layout-sidebar">
+      <aside>
+        <div class="page-head"><h1>校园社区</h1></div>
+        <div class="page-sub">本校同学的二手、失物、学习与社团</div>
+        <nav class="side-nav" id="section-nav"></nav>
+      </aside>
+      <section>
+        <div class="section-bar">
+          <h2 id="section-title" style="font-size:17px">全部帖子</h2>
+          <div class="grow"></div>
+          <button class="btn btn-primary" id="toggle-post" type="button">＋ 发帖</button>
+        </div>
+
+        <div id="notice" class="notice hidden"></div>
+        <form id="post-form" class="card hidden" style="margin-bottom:16px">
+          <div class="form-row">
+            <div class="field">
+              <label for="post-section">版块</label>
+              <select id="post-section" name="section">
+                <option value="second_hand">二手交易</option>
+                <option value="lost_found">失物招领</option>
+                <option value="study" selected>学习交流</option>
+                <option value="club">社团活动</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="post-title">标题</label>
+              <input id="post-title" name="title" type="text" placeholder="2-60 个字" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="post-body">正文</label>
+            <textarea id="post-body" name="body" placeholder="说清楚时间、地点、联系方式等信息" required></textarea>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-ghost" type="button" id="cancel-post">取消</button>
+            <button class="btn btn-primary" type="submit" id="submit-post">发布</button>
+          </div>
+        </form>
+
+        <div id="feed" class="list"></div>
+        <div id="empty" class="empty-state hidden">还没有帖子，来发第一条吧</div>
+        <div id="pagination" class="pagination"></div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="/assets/js/pages/community.js"></script>
+</body>
+</html>

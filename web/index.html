@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>首页 · 校内网 2.0</title>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body>
+  <header id="user-nav" class="nav"></header>
+  <main class="container">
+    <section class="hero">
+      <h1 id="hero-title">校园的事，一页看全</h1>
+      <p id="hero-sub">正在加载学校信息…</p>
+    </section>
+
+    <div class="grid-3">
+      <section class="card">
+        <div class="row-between" style="margin-bottom:12px">
+          <h2>🧭 应用中心</h2>
+          <a href="/app-center.html">全部 ›</a>
+        </div>
+        <div id="home-apps" class="list"></div>
+      </section>
+      <section class="card">
+        <div class="row-between" style="margin-bottom:12px">
+          <h2>📚 真题库</h2>
+          <a href="/exam-lib.html">全部 ›</a>
+        </div>
+        <div id="home-exams" class="list"></div>
+      </section>
+      <section class="card">
+        <div class="row-between" style="margin-bottom:12px">
+          <h2>💬 校园社区</h2>
+          <a href="/community.html">进入 ›</a>
+        </div>
+        <div id="home-posts" class="list"></div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="/assets/js/pages/home.js"></script>
+</body>
+</html>

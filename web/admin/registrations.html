@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>注册审核 · 管理后台</title>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/app.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body class="admin-shell">
+  <header class="admin-top" id="admin-top"></header>
+  <div class="admin-body">
+    <aside class="admin-side" id="admin-side"></aside>
+    <main class="admin-main">
+      <div class="admin-page-head"><h1>注册审核</h1><span class="muted">只显示当前学校的注册申请</span></div>
+      <div class="toolbar">
+        <select id="status-filter" class="search-input" style="max-width:150px">
+          <option value="pending">待审核</option>
+          <option value="rejected">已驳回</option>
+          <option value="active">已通过</option>
+          <option value="disabled">已停用</option>
+        </select>
+        <input id="keyword" class="search-input" style="max-width:240px" placeholder="学号 / 邮箱 / 昵称">
+        <button class="btn btn-primary" id="search" type="button">搜索</button>
+        <div class="grow"></div>
+        <span class="muted" id="total-label"></span>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>昵称</th><th>学号</th><th>校园邮箱</th><th>学历/入学</th><th>提交时间</th><th>状态</th><th>操作</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div id="empty" class="empty-state hidden">暂无注册申请</div>
+      <div id="pagination" class="pagination"></div>
+    </main>
+  </div>
+  <script type="module" src="/assets/js/pages/admin/registrations.js"></script>
+</body>
+</html>

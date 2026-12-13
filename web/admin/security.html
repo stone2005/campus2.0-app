@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>账号安全 · 管理后台</title>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/app.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body class="admin-shell">
+  <header class="admin-top" id="admin-top"></header>
+  <div class="admin-body">
+    <aside class="admin-side" id="admin-side"></aside>
+    <main class="admin-main">
+      <div class="admin-page-head"><h1>账号安全</h1><span class="muted">密码、TOTP 验证器与恢复码</span></div>
+      <div class="two-col">
+        <section class="panel">
+          <div class="panel-head"><b>修改密码</b></div>
+          <div class="panel-body">
+            <form id="password-form">
+              <div class="field"><label for="current-password">当前密码</label><input id="current-password" name="currentPassword" type="password" required></div>
+              <div class="field"><label for="new-password">新密码</label><input id="new-password" name="newPassword" type="password" required></div>
+              <div class="field"><label for="confirm-password">确认新密码</label><input id="confirm-password" name="confirmPassword" type="password" required></div>
+              <button class="btn btn-primary" id="password-submit" type="submit">更新密码</button>
+            </form>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><b>恢复码</b></div>
+          <div class="panel-body">
+            <p class="muted" style="margin-bottom:12px">重新生成会立即使旧恢复码失效，新恢复码只展示一次。</p>
+            <form id="codes-form">
+              <div class="field"><label for="codes-code">当前动态验证码</label><input id="codes-code" name="code" inputmode="numeric" maxlength="6" required></div>
+              <button class="btn btn-ghost" id="codes-submit" type="submit">重新生成恢复码</button>
+            </form>
+            <div id="codes-result" class="code-block hidden mt-16"></div>
+          </div>
+        </section>
+      </div>
+      <section class="panel">
+        <div class="panel-head"><b>重新绑定身份验证器（TOTP）</b></div>
+        <div class="panel-body">
+          <form id="rebind-form">
+            <div class="form-row">
+              <div class="field"><label for="rebind-password">当前密码</label><input id="rebind-password" name="currentPassword" type="password" required></div>
+              <div class="field"><label for="rebind-code">当前动态验证码</label><input id="rebind-code" name="code" inputmode="numeric" maxlength="6" required></div>
+            </div>
+            <button class="btn btn-ghost" id="rebind-submit" type="submit">生成新的绑定二维码</button>
+          </form>
+          <div id="rebind-setup" class="hidden mt-16">
+            <div class="hint" style="margin-bottom:10px">扫码只是把新密钥加入验证器；必须在本页输入新验证器生成的 6 位码并点击“完成重新绑定”，服务器才会切换到新密钥。未完成时仍使用旧验证器或恢复码。</div>
+            <div class="qr-box"><img id="rebind-qr" alt="新的 TOTP 二维码"></div>
+            <div class="hint" style="margin:8px 0">手动密钥：</div>
+            <div class="code-block" id="rebind-key"></div>
+            <form id="rebind-complete-form" class="mt-16">
+              <div class="field"><label for="rebind-new-code">新验证器中的 6 位动态码</label><input id="rebind-new-code" name="code" inputmode="numeric" maxlength="6" required></div>
+              <button class="btn btn-primary" id="rebind-complete-submit" type="submit">完成重新绑定</button>
+            </form>
+          </div>
+        </div>
+      </section>
+      <div id="notice" class="notice hidden"></div>
+    </main>
+  </div>
+  <script type="module" src="/assets/js/pages/admin/security.js"></script>
+</body>
+</html>

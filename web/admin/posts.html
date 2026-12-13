@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>社区管理 · 管理后台</title>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/app.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body class="admin-shell">
+  <header class="admin-top" id="admin-top"></header>
+  <div class="admin-body">
+    <aside class="admin-side" id="admin-side"></aside>
+    <main class="admin-main">
+      <div class="admin-page-head"><h1>社区管理</h1><span class="muted">当前学校帖子审核与删除</span></div>
+      <div class="toolbar">
+        <select id="section-filter" class="search-input" style="max-width:160px">
+          <option value="">全部版块</option>
+          <option value="second_hand">二手交易</option>
+          <option value="lost_found">失物招领</option>
+          <option value="study">学习交流</option>
+          <option value="club">社团活动</option>
+        </select>
+        <select id="status-filter" class="search-input" style="max-width:140px">
+          <option value="published">已发布</option>
+          <option value="deleted">已删除</option>
+          <option value="">全部状态</option>
+        </select>
+        <button class="btn btn-primary" id="search" type="button">筛选</button>
+        <div class="grow"></div>
+        <span class="muted" id="total-label"></span>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>版块</th><th>标题</th><th>作者</th><th>状态</th><th>发布时间</th><th>操作</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div id="empty" class="empty-state hidden">暂无帖子</div>
+      <div id="pagination" class="pagination"></div>
+    </main>
+  </div>
+  <script type="module" src="/assets/js/pages/admin/posts.js"></script>
+</body>
+</html>
